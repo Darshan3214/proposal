@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Marry Me Basit ❤️</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+body{
+    background: linear-gradient(120deg,#ff4d6d,#ff758f);
+    height:100vh;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+.page{
+    display:none;
+    height:100vh;
+    width:100%;
+    padding:30px;
+}
+.active{
+    display:block;
+}
+h1,h2{
+    margin-top:40px;
+}
+button{
+    padding:15px 25px;
+    margin:15px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+.yes{
+    background:#fff;
+    color:#ff4d6d;
+}
+.bigyes{
+    background:#ffdde1;
+    color:#ff1e56;
+    font-size:22px;
+}
+.next{
+    background:#fff;
+    color:#ff4d6d;
+}
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+.envelope{
+    width:200px;
+    height:120px;
+    background:#fff;
+    margin:40px auto;
+    border-radius:10px;
+    cursor:pointer;
+    color:#ff4d6d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+.hidden{
+    display:none;
+}
+.poem{
+    background:rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:20px;
+    margin-top:20px;
+}
+.teddy{
+    font-size:80px;
+    animation:hug 2s infinite alternate;
+}
+@keyframes hug{
+    0%{transform:scale(1);}
+    100%{transform:scale(1.1);}
+}
+.flowers{
+    font-size:30px;
+    animation:fall 5s linear infinite;
+}
+@keyframes fall{
+    0%{transform:translateY(-10vh);}
+    100%{transform:translateY(100vh);}
+}
+img{
+    width:200px;
+    border-radius:20px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Hey ❤️</h1>
+    <h2>Will you marry me<br>my life, my forever wali life partner ❤️🤌🏻</h2>
+    <img src="basit.jpg" alt="Basit ❤️">
+    <div>
+        <button class="yes" onclick="go(2)">Yes ❤️</button>
+        <button class="bigyes" onclick="go(2)">Biggg Yessssss ❤️❤️❤️</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h2>💌 A message just for you Basit ❤️</h2>
+    <p>Hint: password is your date of when he propose you 😉</p>
+    <input type="password" id="pass" placeholder="Enter Password">
+    <br>
+    <button class="yes" onclick="checkPass()">Open Envelope 💖</button>
+
+    <div class="envelope hidden" id="env">
+        💌 Envelope Opened
+    </div>
+
+    <div class="poem hidden" id="poem">
+        Tum jitna to koi mujh ko khas nhi..🧿<br><br>
+        Lekin fir bhii kyuu tumko vishwash nhii....🫠<br><br>
+        Mujhse behtar ladka to mil jayega...❤️‍🩹<br><br>
+        Lekin merii maa se behtar saas nhii......🥹🤌🏻
+    </div>
+
+    <button class="next hidden" id="next2" onclick="go(3)">Next 💕</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h2>Forever Together 🧸💖</h2>
+    <div class="teddy">🐻‍❄️🤗🐻</div>
+    <div class="flowers">🌸🌹🌸🌹🌸</div>
+    <br>
+    <button class="next" onclick="go(4)">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <h2>Anaya & Divyan is waiting for you Mumma 🥹🧿</h2>
+    <h1>Say YES to our Daddy ❤️</h1>
+    <p>Send him now your YES 💌</p>
+</div>
+
+<script>
+function go(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+}
+function checkPass(){
+    let p=document.getElementById('pass').value;
+    if(p==="8-08-2024"){
+        document.getElementById('env').classList.remove('hidden');
+        document.getElementById('poem').classList.remove('hidden');
+        document.getElementById('next2').classList.remove('hidden');
+    }else{
+        alert("Wrong password 😜 Hint yaad karo ❤️");
+    }
+}
+function createHeart(){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
